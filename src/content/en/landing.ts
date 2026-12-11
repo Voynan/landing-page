@@ -48,10 +48,51 @@ export const englishLandingContent = {
       "The experience of operating these products is the same experience we bring to every client project.",
     items: [
       {
+        id: "bullledger",
+        name: "BullLedger",
+        stage: "production",
+        kicker: "01 / SaaS",
+        title: "Your investments, beyond spreadsheets.",
+        support:
+          "Track assets across Brazil, the United States and Canada, generate reports and turn scattered data into clearer decisions.",
+        capabilities: [
+          "Investment tracking across three markets",
+          "Reports and insights",
+          "Organization of information for income tax reporting",
+        ],
+        destination: {
+          label: "Explore BullLedger",
+          href: "https://bull-ledger.voynan.com",
+          approval: "approved",
+        },
+        claimReview: {
+          text: "Organization and analysis of financial and tax data",
+          category: "financial",
+          jurisdiction: "Brazil, United States, and Canada",
+          source:
+            "External legal review of 2026-08-30, confirmed by the maintainer as covering this claim",
+          approval: "approved",
+        },
+        media: {
+          desktopSrc: bullledgerEvidenceDesktop,
+          mobileSrc: bullledgerEvidenceMobile,
+          posterSrc: bullledgerEvidencePoster,
+          width: 1280,
+          height: 960,
+          mobileWidth: 1040,
+          mobileHeight: 1419,
+          alt: "BullLedger's Overview page: the product sidebar beside a portfolio summary with total value, nominal return and free cash, above a month-by-month line chart of demonstration data.",
+          source:
+            "src/assets/bull-ledger/bullledger-evidence-desktop.avif, -mobile.avif and -poster.jpg — captured from http://localhost:5173/app, a development build of https://bull-ledger.voynan.com, on 2026-09-07 with seeded demonstration data; the signed-in account address and the development-build label were hidden before capture, nothing was added or altered; Voynan-owned product, capture approved by Kaio Vinícios",
+          approval: "approved",
+        },
+        copyApproval: "approved",
+      },
+      {
         id: "cryptovault",
         name: "CryptoVault",
         stage: "production",
-        kicker: "01 / SaaS",
+        kicker: "02 / SaaS",
         title: "Protect files. Prove their integrity.",
         support:
           "Authenticated encryption, integrity validation and verifiable records for files that cannot rely on trust alone.",
@@ -85,47 +126,6 @@ export const englishLandingContent = {
           alt: "CryptoVault's home page: the product header above the headline “Your Files. Your Keys. Your Control.” and buttons to upload a first file or open the API documentation.",
           source:
             "src/assets/crypto-vault/cryptovault-evidence-desktop.avif, -mobile.avif and -poster.jpg — captured from https://cryptovault.rosetta-solutions.com/ on 2026-09-07; Voynan-owned product, capture approved by Kaio Vinícios",
-          approval: "approved",
-        },
-        copyApproval: "approved",
-      },
-      {
-        id: "bullledger",
-        name: "BullLedger",
-        stage: "production",
-        kicker: "02 / SaaS",
-        title: "Your investments, beyond spreadsheets.",
-        support:
-          "Track assets across Brazil, the United States and Canada, generate reports and turn scattered data into clearer decisions.",
-        capabilities: [
-          "Investment tracking across three markets",
-          "Reports and insights",
-          "Organization of information for income tax reporting",
-        ],
-        destination: {
-          label: "Explore BullLedger",
-          href: "https://bull-ledger.voynan.com",
-          approval: "approved",
-        },
-        claimReview: {
-          text: "Organization and analysis of financial and tax data",
-          category: "financial",
-          jurisdiction: "Brazil, United States, and Canada",
-          source:
-            "External legal review of 2026-08-30, confirmed by the maintainer as covering this claim",
-          approval: "approved",
-        },
-        media: {
-          desktopSrc: bullledgerEvidenceDesktop,
-          mobileSrc: bullledgerEvidenceMobile,
-          posterSrc: bullledgerEvidencePoster,
-          width: 1280,
-          height: 960,
-          mobileWidth: 1040,
-          mobileHeight: 1419,
-          alt: "BullLedger's Overview page: the product sidebar beside a portfolio summary with total value, nominal return and free cash, above a month-by-month line chart of demonstration data.",
-          source:
-            "src/assets/bull-ledger/bullledger-evidence-desktop.avif, -mobile.avif and -poster.jpg — captured from http://localhost:5173/app, a development build of https://bull-ledger.voynan.com, on 2026-09-07 with seeded demonstration data; the signed-in account address and the development-build label were hidden before capture, nothing was added or altered; Voynan-owned product, capture approved by Kaio Vinícios",
           approval: "approved",
         },
         copyApproval: "approved",

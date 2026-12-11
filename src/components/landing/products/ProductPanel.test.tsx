@@ -105,7 +105,9 @@ it("keeps the destination with the product introduction", () => {
 })
 
 it("makes an inactive enhanced panel unfocusable and preserves click analytics", () => {
-  const product = getLandingContent("pt").products.items[0]
+  const product = getLandingContent("pt").products.items.find(
+    (item) => item.id === "cryptovault",
+  )!
   const trackEvent = vi.fn()
   const approvedProduct = {
     ...product,

@@ -185,8 +185,8 @@ Progressive navigation
 └── Hero — product studio promise
     └── Thesis — operating products changes how we build
         └── SaaS portfolio
-            ├── CryptoVault
             ├── BullLedger
+            ├── CryptoVault
             └── Constrully — in development
                 └── Credibility — metrics + testimonials
                     └── Custom software
@@ -336,39 +336,9 @@ Each product includes:
 - Product CTA.
 - Descriptive alternative text.
 
-#### 6.4.1 CryptoVault
+#### 6.4.1 BullLedger
 
 **Kicker:** `01 / SaaS`
-
-**Portuguese — title:**
-
-> Proteja arquivos. Comprove sua integridade.
-
-**Portuguese — support:**
-
-> Criptografia autenticada, validação de integridade e registro verificável para arquivos que não podem depender apenas da confiança.
-
-**Capabilities:**
-
-- AES-GCM encryption.
-- Integrity validation.
-- Verifiable blockchain record.
-
-**English — title:**
-
-> Protect files. Prove their integrity.
-
-**English — support:**
-
-> Authenticated encryption, integrity validation and verifiable records for files that cannot rely on trust alone.
-
-**CTA:** `Conhecer o CryptoVault / Explore CryptoVault`
-
-**Claims rule:** do not publish “infallible,” “unbreakable,” or “guaranteed legal proof.” Every legal claim must be reviewed for the jurisdiction in which it will appear.
-
-#### 6.4.2 BullLedger
-
-**Kicker:** `02 / SaaS`
 
 **Portuguese — title:**
 
@@ -395,6 +365,36 @@ Each product includes:
 **CTA:** `Conhecer o BullLedger / Explore BullLedger`
 
 **Claims rule:** content must be presented as data organization and analysis, without promising financial advice or investment outcomes.
+
+#### 6.4.2 CryptoVault
+
+**Kicker:** `02 / SaaS`
+
+**Portuguese — title:**
+
+> Proteja arquivos. Comprove sua integridade.
+
+**Portuguese — support:**
+
+> Criptografia autenticada, validação de integridade e registro verificável para arquivos que não podem depender apenas da confiança.
+
+**Capabilities:**
+
+- AES-GCM encryption.
+- Integrity validation.
+- Verifiable blockchain record.
+
+**English — title:**
+
+> Protect files. Prove their integrity.
+
+**English — support:**
+
+> Authenticated encryption, integrity validation and verifiable records for files that cannot rely on trust alone.
+
+**CTA:** `Conhecer o CryptoVault / Explore CryptoVault`
+
+**Claims rule:** do not publish “infallible,” “unbreakable,” or “guaranteed legal proof.” Every legal claim must be reviewed for the jurisdiction in which it will appear.
 
 #### 6.4.3 Constrully
 

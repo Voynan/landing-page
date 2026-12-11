@@ -56,11 +56,31 @@ describe("landing content contracts", () => {
     const products = getLandingContent("pt").products.items
 
     expect(
-      products.map(({ id, name, stage }) => ({ id, name, stage })),
+      products.map(({ id, name, stage, kicker }) => ({
+        id,
+        name,
+        stage,
+        kicker,
+      })),
     ).toEqual([
-      { id: "cryptovault", name: "CryptoVault", stage: "production" },
-      { id: "bullledger", name: "BullLedger", stage: "production" },
-      { id: "constrully", name: "Constrully", stage: "development" },
+      {
+        id: "bullledger",
+        name: "BullLedger",
+        stage: "production",
+        kicker: "01 / SaaS",
+      },
+      {
+        id: "cryptovault",
+        name: "CryptoVault",
+        stage: "production",
+        kicker: "02 / SaaS",
+      },
+      {
+        id: "constrully",
+        name: "Constrully",
+        stage: "development",
+        kicker: "03 / SaaS",
+      },
     ])
     expect(products).toHaveLength(3)
     expect(
@@ -120,7 +140,7 @@ describe("landing content contracts", () => {
     // The published content is fully approved, so the aggregation behaviour is
     // exercised against a fixture that reopens the first two claim reviews.
     const content = getLandingContent("en")
-    const [cryptovault, bullledger, constrully] = content.products.items
+    const [bullledger, cryptovault, constrully] = content.products.items
 
     expect(() =>
       assertPublishableContent({
@@ -128,8 +148,8 @@ describe("landing content contracts", () => {
         products: {
           ...content.products,
           items: [
-            reopenClaim(cryptovault),
             reopenClaim(bullledger),
+            reopenClaim(cryptovault),
             constrully,
           ],
         },
@@ -159,12 +179,12 @@ describe("landing content contracts", () => {
 
   it("does not require a destination or media for development-stage Constrully", () => {
     const content = getLandingContent("pt")
-    const [cryptovault, bullledger, constrully] = content.products.items
+    const [bullledger, cryptovault, constrully] = content.products.items
     const blockers = getPublicationBlockers({
       ...content,
       products: {
         ...content.products,
-        items: [cryptovault, bullledger, reopenClaim(constrully)],
+        items: [bullledger, cryptovault, reopenClaim(constrully)],
       },
     })
 
@@ -253,8 +273,15 @@ describe("landing content contracts", () => {
   it.each(["pt", "en"] as const)(
     "publishes the official %s product destinations",
     (locale) => {
-      const [cryptovault, bullledger, constrully] =
-        getLandingContent(locale).products.items
+      const products = Object.fromEntries(
+        getLandingContent(locale).products.items.map((product) => [
+          product.id,
+          product,
+        ]),
+      )
+      const cryptovault = products.cryptovault
+      const bullledger = products.bullledger
+      const constrully = products.constrully
 
       expect(cryptovault.destination).toMatchObject({
         href: "https://cryptovault.voynan.com",

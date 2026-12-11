@@ -22,7 +22,7 @@ Documented direction:
 - Founders and companies seeking to create, modernize, integrate, automate, operate, or evolve digital products without a minimum project size.
 - Developers evaluating Aegis as a straightforward authenticated file-encryption library.
 
-No single persona supersedes these audiences. The landing page presents two SaaS products in production—CryptoVault and BullLedger—followed by Constrully with an explicit development-stage status. Product discovery and qualified custom-software conversations remain the two dominant business outcomes.
+No single persona supersedes these audiences. The landing page presents two SaaS products in production—BullLedger and CryptoVault—followed by Constrully with an explicit development-stage status. Product discovery and qualified custom-software conversations remain the two dominant business outcomes.
 
 ## Product Purpose
 

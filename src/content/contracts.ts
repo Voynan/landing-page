@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-export const productIds = ["cryptovault", "bullledger", "constrully"] as const
+export const productIds = ["bullledger", "cryptovault", "constrully"] as const
 export const productStages = ["production", "development"] as const
 export const locales = ["pt", "en"] as const
 export const sectionIds = [

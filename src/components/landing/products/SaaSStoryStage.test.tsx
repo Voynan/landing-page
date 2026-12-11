@@ -167,7 +167,7 @@ describe("SaaSStoryStage", () => {
       screen.getByRole("link", { name: /Conhecer o BullLedger/ }),
     )
     expect(events).toEqual([
-      { name: "product_view", productId: "cryptovault" },
+      { name: "product_view", productId: "bullledger" },
       { name: "product_click", productId: "bullledger" },
     ])
   })

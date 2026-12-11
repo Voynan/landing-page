@@ -108,8 +108,14 @@ it("compacts to one row and exposes only the selected product", async () => {
     "id",
     "mobile-product-bullledger",
   )
-  expect(screen.getByRole("article")).toHaveAccessibleName(products[1].title)
-  expect(screen.queryByText(products[0].support)).not.toBeInTheDocument()
+  expect(screen.getByRole("article")).toHaveAccessibleName(
+    products.find((product) => product.id === "bullledger")!.title,
+  )
+  expect(
+    screen.queryByText(
+      products.find((product) => product.id === "cryptovault")!.support,
+    ),
+  ).not.toBeInTheDocument()
   expect(onProductSelect).toHaveBeenCalledWith("bullledger")
 
   await user.click(bullLedgerButton)
@@ -124,7 +130,7 @@ it("moves between adjacent products without wrapping", async () => {
 
   function Fixture() {
     const [activeProductId, setActiveProductId] = useState<ProductId | null>(
-      "bullledger",
+      products[1].id,
     )
 
     return (
