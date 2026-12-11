@@ -18,13 +18,11 @@ type BuildWithUsFlowProps = {
 }
 
 function useServicesMotion(scope: RefObject<HTMLElement | null>) {
-  useChapterMotion(scope, ({ profile, root, select }) => {
+  useChapterMotion(scope, ({ root, select }) => {
     const layers = select(".capability-layer")
     const nodes = select(".capability-layer__node")
     const signals = select(".capability-layer__signal")
     const connectorFills = select(".capability-layer__connector-fill")
-    const isHorizontal = profile === "desktop"
-
     if (layers.length === 0 || nodes.length === 0 || signals.length === 0)
       return
 
@@ -33,11 +31,10 @@ function useServicesMotion(scope: RefObject<HTMLElement | null>) {
       scale: 0,
       transformOrigin: "center",
     })
-    gsap.set(connectorFills, {
-      scaleX: isHorizontal ? 0 : 1,
-      scaleY: isHorizontal ? 1 : 0,
-      transformOrigin: isHorizontal ? "left center" : "center top",
-    })
+    // The copper stroke is 1px. Scaling it pushes that stroke off the pixel
+    // grid, so overflow clipping hides it on some frames and shows it on
+    // others. Progress is a clip instead, and the stroke itself never moves.
+    gsap.set(connectorFills, { "--journey": 0 })
 
     const timeline = gsap.timeline({
       id: "services-flow-loop",
@@ -58,8 +55,7 @@ function useServicesMotion(scope: RefObject<HTMLElement | null>) {
         timeline.to(
           connectorFills[0],
           {
-            scaleX: 1,
-            scaleY: 1,
+            "--journey": 1,
             duration: 0.28,
             ease: "power2.out",
           },
@@ -97,8 +93,7 @@ function useServicesMotion(scope: RefObject<HTMLElement | null>) {
         timeline.to(
           outgoingFill,
           {
-            scaleX: 1,
-            scaleY: 1,
+            "--journey": 1,
             duration: index === nodes.length - 1 ? 0.42 : 0.68,
             ease: "none",
           },
@@ -126,15 +121,23 @@ function useServicesMotion(scope: RefObject<HTMLElement | null>) {
       .to(
         connectorFills,
         {
-          scaleX: isHorizontal ? 0 : 1,
-          scaleY: isHorizontal ? 1 : 0,
+          "--journey": 0,
           duration: 0.32,
           ease: "power2.inOut",
         },
         "journey-reset",
       )
 
-    let isVisible = false
+    const sectionIsInView = () => {
+      const bounds = root.getBoundingClientRect()
+      return (
+        bounds.width > 0 &&
+        bounds.height > 0 &&
+        bounds.bottom > 0 &&
+        bounds.top < window.innerHeight
+      )
+    }
+    let isVisible = sectionIsInView()
     const syncPlayback = () => {
       if (isVisible && !document.hidden) {
         timeline.play()

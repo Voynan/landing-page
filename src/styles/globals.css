@@ -3453,7 +3453,6 @@
     background: var(--color-navy);
     inset: -0.375rem auto auto 50%;
     transition: border-color 220ms var(--ease-enter);
-    will-change: transform;
   }
 
   .capability-layer[data-active="true"] .capability-layer__node {
@@ -3465,7 +3464,6 @@
     border-radius: inherit;
     background: var(--color-copper);
     inset: 1px;
-    will-change: transform;
   }
 
   .capability-layer__connector {
@@ -3497,10 +3495,23 @@
   }
 
   .capability-layer__connector-fill {
+    --journey: 1;
+
     position: absolute;
     background: var(--color-copper-light);
     inset: 0;
-    will-change: transform;
+  }
+
+  .services-flow[data-motion-profile="desktop"]
+    .capability-layer__connector-fill {
+    clip-path: inset(0 calc((1 - var(--journey)) * 100%) 0 0);
+  }
+
+  .services-flow[data-motion-profile="tablet"]
+    .capability-layer__connector-fill,
+  .services-flow[data-motion-profile="mobile"]
+    .capability-layer__connector-fill {
+    clip-path: inset(0 0 calc((1 - var(--journey)) * 100%) 0);
   }
 
   .capability-layer__content {

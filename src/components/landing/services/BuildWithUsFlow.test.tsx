@@ -47,6 +47,10 @@ function readScale(element: Element, axis: "scaleX" | "scaleY") {
   return Number(gsap.getProperty(element, axis))
 }
 
+function readJourney(element: Element) {
+  return Number(gsap.getProperty(element, "--journey"))
+}
+
 function installIntersectionObserver() {
   let callback: IntersectionObserverCallback | undefined
   const disconnect = vi.fn()
@@ -92,6 +96,7 @@ afterEach(() => {
   cleanup()
   gsap.getById("services-flow-loop")?.kill()
   ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
+  vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 
@@ -190,6 +195,10 @@ it.each(["desktop", "mobile"] as const)(
       0, 0, 0, 0,
     ])
     expect(fills).toHaveLength(5)
+    expect(fills.map(readJourney)).toEqual([0, 0, 0, 0, 0])
+    expect(
+      fills.every((fill) => getComputedStyle(fill).transform === "none"),
+    ).toBe(true)
 
     expect(
       within(journey)
@@ -208,16 +217,12 @@ it.each(["desktop", "mobile"] as const)(
       "false",
       "false",
     ])
-    const primaryAxisProgress = fills.map((fill) =>
-      readScale(fill, profile === "desktop" ? "scaleX" : "scaleY"),
-    )
-    expect(primaryAxisProgress[0]).toBeGreaterThan(0)
-    expect(primaryAxisProgress.slice(1)).toEqual([0, 0, 0, 0])
+    const progress = fills.map(readJourney)
+    expect(progress[0]).toBeGreaterThan(0)
+    expect(progress.slice(1)).toEqual([0, 0, 0, 0])
     expect(
-      fills.map((fill) =>
-        readScale(fill, profile === "desktop" ? "scaleY" : "scaleX"),
-      ),
-    ).toEqual([1, 1, 1, 1, 1])
+      fills.every((fill) => getComputedStyle(fill).transform === "none"),
+    ).toBe(true)
 
     const expectedProgress = [
       {
@@ -246,11 +251,7 @@ it.each(["desktop", "mobile"] as const)(
       expect(
         fills
           .slice(0, filledSegments)
-          .every(
-            (fill) =>
-              readScale(fill, profile === "desktop" ? "scaleX" : "scaleY") >
-              0.99,
-          ),
+          .every((fill) => readJourney(fill) > 0.99),
       ).toBe(true)
     })
 
@@ -260,17 +261,41 @@ it.each(["desktop", "mobile"] as const)(
     expect(signals.every((signal) => readScale(signal, "scaleX") > 0.99)).toBe(
       true,
     )
-    expect(
-      fills.every(
-        (fill) =>
-          readScale(fill, profile === "desktop" ? "scaleX" : "scaleY") > 0.99,
-      ),
-    ).toBe(true)
+    expect(fills.every((fill) => readJourney(fill) > 0.99)).toBe(true)
 
     unmount()
     expect(gsap.getById("services-flow-loop")).toBeUndefined()
   },
 )
+
+it("starts the journey when the section is already inside the viewport", async () => {
+  installMotionProfile("desktop")
+  installIntersectionObserver()
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+    x: 0,
+    y: 10,
+    top: 10,
+    left: 0,
+    right: 800,
+    bottom: 400,
+    width: 800,
+    height: 390,
+    toJSON: () => ({}),
+  })
+
+  render(
+    <BuildWithUsFlow
+      content={getLandingContent("en").services}
+      labels={labels}
+    />,
+  )
+
+  await waitFor(() => {
+    expect(gsap.getById("services-flow-loop")).toBeDefined()
+  })
+
+  expect(gsap.getById("services-flow-loop")?.paused()).toBe(false)
+})
 
 it("pauses the services loop while the section is outside the viewport", async () => {
   installMotionProfile("desktop")
