@@ -2994,9 +2994,15 @@
   }
 
   .product-panel__intro {
-    grid-column: 1 / span 4;
+    grid-column: 1 / span 5;
     grid-row: 1 / span 2;
     align-self: start;
+    container-name: product-intro;
+    container-type: inline-size;
+    padding-inline-end: var(--space-4);
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
 
   .product-panel__identity {
@@ -3030,8 +3036,12 @@
   }
 
   .product-panel h3 {
-    max-width: 13ch;
+    max-width: none;
+    /* Keep every title word on one line. 13cqi and 6.5svh shrink the type
+       on narrow or short screens; 3.125rem stops a wide screen from
+       isolating the last word. */
     font-size: var(--text-statement);
+    font-size: min(var(--text-statement), 13cqi, 6.5svh, 3.125rem);
     line-height: var(--leading-h2);
   }
 
@@ -3057,6 +3067,7 @@
     grid-template-columns: 1.5rem minmax(0, 1fr);
     align-content: start;
     padding: var(--space-3) var(--space-2);
+    overflow-wrap: normal;
     color: var(--color-ivory);
     font-size: 0.875rem;
     line-height: 1.45;
@@ -3064,6 +3075,12 @@
 
   .product-panel__capabilities li + li {
     border-left: 1px solid var(--color-line);
+  }
+
+  @media (width > 61.25rem) and (width <= 64.5rem) {
+    .product-panel__capabilities li {
+      padding-inline: var(--space-1);
+    }
   }
 
   .product-panel__capabilities li::before {
@@ -3252,6 +3269,14 @@
       overflow: hidden;
     }
 
+    /* The banner is fixed over the foot of the viewport. The stage ends above
+       it, so the destination stays at the bottom of the visible column. */
+    :root:has(.consent-banner)
+      .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+      .product-observatory__stage {
+      height: calc(100svh - 5rem - var(--consent-banner-height, 10rem));
+    }
+
     .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
       .product-observatory__panels {
       height: calc(100% - 4.75rem);
@@ -3263,15 +3288,99 @@
       min-height: 0;
       grid-template-rows: minmax(0, 1fr) auto;
       align-content: stretch;
-      padding-block: var(--space-8);
+      padding-block: clamp(1.25rem, 3svh, var(--space-8));
       border-bottom: 0;
       inset: 0;
       opacity: 0;
+      overflow: hidden;
       pointer-events: none;
       transform: translateY(1.25rem);
       transition:
         opacity var(--duration-nav) var(--ease-standard),
         transform var(--duration-reveal) var(--ease-enter);
+    }
+
+    .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+      .product-panel__intro {
+      display: grid;
+      grid-row: 1;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      align-self: stretch;
+      height: 100%;
+      min-height: 0;
+      max-height: 100%;
+      container-type: size;
+    }
+
+    .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+      .product-panel__identity {
+      grid-row: 1;
+      align-self: start;
+      margin-bottom: 0;
+      padding-block: var(--space-2);
+    }
+
+    .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+      .product-panel__copy {
+      display: flex;
+      grid-row: 2;
+      flex-direction: column;
+      justify-content: center;
+      align-self: stretch;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+      .product-panel
+      h3 {
+      flex-shrink: 0;
+      /* 11cqb keeps the statement inside the figure band: the title and
+         support share only the space between the identity and the link. */
+      font-size: min(var(--text-statement), 13cqi, 6.5svh, 3.125rem, 11cqb);
+    }
+
+    .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+      .product-panel__support {
+      flex: 0 1 auto;
+      min-height: 0;
+      margin-top: min(clamp(0.75rem, 2.4svh, var(--space-6)), 4.5cqb);
+      overflow: hidden;
+    }
+
+    .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+      .product-panel__destination {
+      grid-row: 3;
+      align-self: end;
+      justify-self: start;
+      width: fit-content;
+      max-width: 100%;
+      margin-top: 0;
+    }
+
+    /* A short stage gives the figure little height once the index and the
+       capabilities are paid for. Tighten that chrome so the support still
+       fits between the identity and the link. */
+    @media (height <= 40rem) {
+      .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+        .product-panel {
+        gap: var(--space-4);
+        padding-block: 0.5rem;
+      }
+
+      .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+        .product-panel__capabilities
+        li {
+        padding-block: var(--space-1);
+        font-size: 0.8125rem;
+        line-height: 1.35;
+      }
+
+      .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
+        .product-panel__support {
+        font-size: 0.875rem;
+        line-height: 1.45;
+      }
     }
 
     .saas-story-stage[data-motion-mode="auto"][data-motion-profile="desktop"]
@@ -4500,12 +4609,13 @@
   }
 
   .product-panel__intro {
-    grid-column: 1 / span 3;
+    grid-column: 1 / span 4;
+    padding-inline-end: 0;
   }
 
   .product-panel__evidence,
   .product-panel__details {
-    grid-column: 4 / -1;
+    grid-column: 5 / -1;
   }
 
   .product-panel__details {

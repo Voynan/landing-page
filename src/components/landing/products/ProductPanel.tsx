@@ -55,8 +55,10 @@ export function ProductPanel({
           <small>{status}</small>
         </div>
 
-        <h3 id={headingId}>{product.title}</h3>
-        <p className="product-panel__support">{product.support}</p>
+        <div className="product-panel__copy">
+          <h3 id={headingId}>{product.title}</h3>
+          <p className="product-panel__support">{product.support}</p>
+        </div>
 
         {product.destination.approval === "approved" ? (
           <a
