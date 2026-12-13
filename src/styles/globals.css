@@ -3372,7 +3372,6 @@
         .product-panel__capabilities
         li {
         padding-block: var(--space-1);
-        font-size: 0.8125rem;
         line-height: 1.35;
       }
 
