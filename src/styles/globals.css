@@ -3706,12 +3706,12 @@
     display: flex;
     min-width: 0;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
     padding-block: var(--space-8);
   }
 
   .aegis-chapter__status {
-    margin: 0 auto auto 0;
+    margin: 0 0 var(--space-8);
     color: var(--color-copper-light);
     font-family: var(--font-technical);
     font-size: var(--text-kicker);
@@ -3756,6 +3756,7 @@
     position: relative;
     display: grid;
     min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     padding-left: clamp(var(--space-8), 5vw, var(--space-16));
     border-left: 1px solid var(--color-line);
@@ -3764,13 +3765,13 @@
   .aegis-chapter__brand {
     position: relative;
     display: grid;
-    min-height: clamp(22rem, 38vw, 34rem);
+    min-height: clamp(19rem, 36vw, 30rem);
     place-items: center;
   }
 
   .aegis-chapter__brand::before {
     position: absolute;
-    width: min(82%, 28rem);
+    width: min(84%, 30vw, 25rem);
     aspect-ratio: 1;
     border: 1px solid var(--color-line);
     border-radius: 50%;
@@ -3781,7 +3782,7 @@
     position: relative;
     z-index: 1;
     display: grid;
-    width: min(84%, 31rem);
+    width: min(86%, 31vw, 26rem);
     justify-items: center;
   }
 
@@ -3869,73 +3870,38 @@
     line-height: 1;
   }
 
-  .aegis-chapter__metadata {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 0 0 var(--space-6);
-    border-top: 1px solid var(--color-line-strong);
-  }
-
-  .aegis-chapter__metadata > div {
-    padding: var(--space-4) 0;
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .aegis-chapter__metadata dt {
-    color: var(--color-slate);
-    font-family: var(--font-technical);
-    font-size: var(--text-kicker);
-  }
-
-  .aegis-chapter__metadata dd {
-    margin: var(--space-1) 0 0;
-    color: var(--color-ivory);
-    font-size: 0.875rem;
-  }
-
   .real-code-sample {
+    min-width: 0;
     border: 1px solid var(--color-line-strong);
     background: var(--color-navy-deep);
   }
 
   .real-code-sample__toolbar {
     display: flex;
-    min-height: 3rem;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-2);
     align-items: center;
-    padding-inline: var(--space-4);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
     border-bottom: 1px solid var(--color-line);
     color: var(--color-slate);
     font-family: var(--font-technical);
     font-size: var(--text-kicker);
   }
 
-  .real-code-sample__toolbar button {
-    min-height: 2.75rem;
-    border: 0;
-    background: transparent;
-    color: var(--color-copper-light);
-  }
-
   .real-code-sample pre {
-    max-width: 100%;
     margin: 0;
-    padding: var(--space-6);
+    padding: var(--space-8) clamp(var(--space-4), 2vw, var(--space-8));
     overflow-x: auto;
     color: var(--color-ivory);
     font-family: var(--font-technical);
-    font-size: var(--text-code);
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
     line-height: var(--leading-code);
   }
 
   .real-code-sample__feedback {
-    min-height: 2.75rem;
-    padding: var(--space-3) var(--space-4);
-    border-top: 1px solid var(--color-line);
+    padding: 0 var(--space-4) var(--space-4);
     color: var(--color-slate);
-    font-family: var(--font-technical);
-    font-size: var(--text-kicker);
   }
 
   .founder-note {
@@ -4471,13 +4437,7 @@
     color: var(--color-ivory);
   }
 
-  .copy-email-action__icon {
-    display: inline-flex;
-  }
-
-  /* Only the confirmation animates; the resting icon must not perform an
-     entrance every time the page loads. */
-  .copy-email-action__button[data-state="copied"] .copy-email-action__icon {
+  .copy-button__check {
     animation: contact-submit-mark var(--duration-nav) var(--ease-enter)
       backwards;
   }
@@ -4768,6 +4728,42 @@
   }
 }
 
+@media (width <= 45rem) {
+  .aegis-chapter__layout {
+    display: flex;
+    min-height: auto;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .aegis-chapter__copy {
+    padding: 0 0 var(--space-8);
+  }
+
+  .technical-links {
+    display: grid;
+    margin-top: var(--space-6);
+  }
+
+  .aegis-chapter__evidence {
+    padding: 0;
+    border-top: 1px solid var(--color-line);
+    border-left: 0;
+  }
+
+  .aegis-chapter__brand {
+    min-height: clamp(17rem, 78vw, 24rem);
+  }
+
+  .aegis-chapter__brand::before {
+    width: min(64vw, 20rem);
+  }
+
+  .aegis-chapter__brand-lockup {
+    width: min(76%, 21rem);
+  }
+}
+
 @media (width <= 35rem) {
   .services-flow .landing-chapter__frame {
     padding-block: var(--space-12);
@@ -5041,46 +5037,6 @@
     width: 100%;
   }
 
-  .aegis-chapter__layout {
-    display: flex;
-    min-height: auto;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .aegis-chapter__copy {
-    order: 2;
-    padding: var(--space-12) 0 0;
-  }
-
-  .aegis-chapter__status {
-    margin: 0 0 var(--space-8);
-  }
-
-  .technical-links {
-    display: grid;
-    margin-top: var(--space-6);
-  }
-
-  .aegis-chapter__evidence {
-    order: 1;
-    padding: 0 0 var(--space-8);
-    border-bottom: 1px solid var(--color-line);
-    border-left: 0;
-  }
-
-  .aegis-chapter__brand {
-    min-height: clamp(16rem, 76vw, 23rem);
-  }
-
-  .aegis-chapter__brand-lockup {
-    width: min(80%, 24rem);
-  }
-
-  .aegis-chapter__metadata {
-    grid-template-columns: 1fr;
-  }
-
   .founder-note__layout {
     display: block;
   }
@@ -5178,7 +5134,8 @@
   .contact-submit__label,
   .contact-submit__spinner,
   .copy-email-action,
-  .copy-email-action__icon,
+  .copy-button__check,
+  .real-code-sample__toolbar button,
   .essential-contact-form__status {
     scroll-behavior: auto !important;
     animation: none !important;

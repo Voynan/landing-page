@@ -8,6 +8,7 @@ import cryptovaultEvidencePoster from "@/assets/crypto-vault/cryptovault-evidenc
 import construllyIcon from "@/assets/constrully/constrully-icon.svg"
 import founderPortrait from "@/assets/studio_portrait.png"
 
+import { aegisDocumentation, aegisEvidence, aegisRepository } from "../aegis.js"
 import type { LandingContentDraft } from "../contracts.js"
 
 export const englishLandingContent = {
@@ -28,7 +29,7 @@ export const englishLandingContent = {
     support:
       "Our own SaaS products and software engineering that turn ideas into systems built for the real world.",
     contextLine:
-      "2 SaaS products in production · 1 product in development · 1 open-source project in development",
+      "2 SaaS products in production · 1 product in development · 1 open-source library on PyPI",
     productCta: { label: "Explore our products", sectionId: "products" },
     contactCta: { label: "Build with us", sectionId: "contact" },
     approval: "approved",
@@ -196,22 +197,21 @@ export const englishLandingContent = {
   },
   aegis: {
     id: "aegis",
-    stage: "development",
-    kicker: "Open source / Coming soon",
+    stage: "released",
+    kicker: "Open source / Available on PyPI",
     title: "File encryption, without the friction.",
     support:
-      "A library for encrypting and authenticating files of any format or size with AES-GCM, designed for straightforward implementation.",
+      "Aegis is a Python library that encrypts and authenticates large files in chunks. You can rotate the master key without re-encrypting the data.",
     github: {
       label: "View on GitHub",
-      href: "https://github.com/Voynan/aegis",
+      href: aegisRepository,
       approval: "approved",
     },
     documentation: {
       label: "Read the docs",
-      href: "https://github.com/Voynan/aegis/blob/main/README.md",
-      approval: "received",
+      ...aegisDocumentation,
     },
-    technicalEvidence: { approval: "missing" },
+    technicalEvidence: aegisEvidence,
     logo: {
       src: aegisLogo,
       alt: "Aegis logo: the word αιγις in Greek letters, with a purple-to-magenta gradient.",

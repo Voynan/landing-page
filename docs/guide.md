@@ -15,7 +15,7 @@ The document guides design, copywriting, content, motion, and implementation. It
 1. Drive visitors to the two SaaS products currently in production—CryptoVault and BullLedger—while making development-stage Constrully discoverable without implying it has launched.
 2. Generate qualified leads for custom software development.
 3. Position Voynan as a product studio capable of creating, launching, operating, and evolving digital products.
-4. Demonstrate technical contribution through Aegis, an open-source project approaching release.
+4. Demonstrate technical contribution through Aegis, an open-source Python library available on PyPI.
 
 ### 1.2 Desired perception
 
@@ -190,7 +190,7 @@ Progressive navigation
             └── Constrully — in development
                 └── Credibility — metrics + testimonials
                     └── Custom software
-                        └── Aegis — open source / coming soon
+                        └── Aegis — open source / available on PyPI
                             └── Founder note
                                 └── Contact
                                     └── Footer
@@ -264,7 +264,7 @@ Present Voynan as a product studio and immediately offer the two primary paths.
 
 **Context line:**
 
-> 3 SaaS em produção · 1 produto em desenvolvimento · 1 projeto open source em desenvolvimento
+Use the Portuguese hero context line in `src/content/pt/landing.ts`.
 
 #### Initial copy — English
 
@@ -285,7 +285,7 @@ Present Voynan as a product studio and immediately offer the two primary paths.
 
 **Context line:**
 
-> 3 SaaS products in production · 1 product in development · 1 open-source project in development
+> 2 SaaS products in production · 1 product in development · 1 open-source library on PyPI
 
 #### Visual
 
@@ -529,39 +529,15 @@ The thread begins as a simple intent and passes through the four layers. It gain
 
 Demonstrate openness and technical competence through a useful solution for developers.
 
-#### Initial copy — Portuguese
+#### Published copy
 
-**Kicker:** `Open source / Em breve`
-
-**Title:**
-
-> Criptografia de arquivos, sem atrito.
-
-**Support:**
-
-> Uma biblioteca para criptografar e autenticar arquivos de qualquer formato ou tamanho com AES-GCM, com implementação direta para desenvolvedores.
-
-#### Initial copy — English
-
-**Kicker:** `Open source / Coming soon`
-
-**Title:**
-
-> File encryption, without the friction.
-
-**Support:**
-
-> A library for encrypting and authenticating files of any format or size with AES-GCM, designed for straightforward implementation.
+The English and Portuguese editions in `src/content/{en,pt}/landing.ts` introduce Aegis as a Python library for authenticated file encryption. Explain processing large files in chunks and rotating the master key without re-encrypting the data. Keep the release facts in `src/content/aegis.ts` aligned with the [published release](https://github.com/Voynan/aegis/releases/tag/v1.0.0).
 
 #### Technical content
 
-- Aegis logo.
-- Supported languages and environments, only when confirmed by the documentation.
-- A short, real, copyable example.
-- Current release status.
-- Open-source license.
-- GitHub.
-- Documentation.
+- Aegis logo and a copyable installation command.
+- GitHub and versioned documentation links.
+- Confirm the release, supported environments, license, and source before publishing. Keep these details out of the installation panel.
 
 #### CTAs
 
@@ -921,7 +897,7 @@ External links were intentionally excluded from this version because they will b
 - [ ] SaaS products and custom software are the two dominant conversions.
 - [ ] CryptoVault and BullLedger are identified as in production; Constrully is explicitly identified as in development.
 - [ ] All four product chapters receive the same compositional quality without erasing their lifecycle distinction.
-- [ ] Aegis appears as open source and “Coming soon.”
+- [ ] Aegis shows its PyPI availability, installation command, and documentation.
 - [ ] The founder mention remains secondary to the products.
 - [ ] The page supports Portuguese and English in full.
 - [ ] All sensitive claims have been substantiated and reviewed.

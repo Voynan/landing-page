@@ -8,6 +8,7 @@ import cryptovaultEvidencePoster from "@/assets/crypto-vault/cryptovault-evidenc
 import construllyIcon from "@/assets/constrully/constrully-icon.svg"
 import founderPortrait from "@/assets/studio_portrait.png"
 
+import { aegisDocumentation, aegisEvidence, aegisRepository } from "../aegis.js"
 import type { LandingContentDraft } from "../contracts.js"
 
 export const portugueseLandingContent = {
@@ -29,7 +30,7 @@ export const portugueseLandingContent = {
     support:
       "Produtos SaaS próprios e engenharia de software para transformar ideias em sistemas que operam no mundo real.",
     contextLine:
-      "2 SaaS em produção · 1 produto em desenvolvimento · 1 projeto open source em desenvolvimento",
+      "2 SaaS em produção · 1 produto em desenvolvimento · 1 biblioteca open source no PyPI",
     productCta: { label: "Conheça os produtos", sectionId: "products" },
     contactCta: { label: "Construa conosco", sectionId: "contact" },
     approval: "approved",
@@ -200,22 +201,21 @@ export const portugueseLandingContent = {
   },
   aegis: {
     id: "aegis",
-    stage: "development",
-    kicker: "Open source / Em breve",
+    stage: "released",
+    kicker: "Open source / Disponível no PyPI",
     title: "Criptografia de arquivos, sem atrito.",
     support:
-      "Uma biblioteca para criptografar e autenticar arquivos de qualquer formato ou tamanho com AES-GCM, com implementação direta para desenvolvedores.",
+      "O Aegis é uma biblioteca Python que criptografa e autentica arquivos grandes em blocos. Você pode trocar a chave mestra sem recriptografar os dados.",
     github: {
       label: "Ver no GitHub",
-      href: "https://github.com/Voynan/aegis",
+      href: aegisRepository,
       approval: "approved",
     },
     documentation: {
       label: "Ler a documentação",
-      href: "https://github.com/Voynan/aegis/blob/main/README.md",
-      approval: "received",
+      ...aegisDocumentation,
     },
-    technicalEvidence: { approval: "missing" },
+    technicalEvidence: aegisEvidence,
     logo: {
       src: aegisLogo,
       alt: "Logotipo do Aegis: a palavra αιγις em letras gregas, com gradiente do roxo ao magenta.",

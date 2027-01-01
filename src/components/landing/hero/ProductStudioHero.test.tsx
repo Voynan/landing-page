@@ -42,6 +42,7 @@ describe("ProductStudioHero", () => {
       expect(
         screen.getByText(getLandingContent(locale).hero.support),
       ).toBeVisible()
+      expect(screen.getByText(/1 .*open[- ]source .*PyPI/)).toBeVisible()
     },
   )
 

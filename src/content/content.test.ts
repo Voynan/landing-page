@@ -166,6 +166,8 @@ describe("landing content contracts", () => {
       aegis: {
         ...content.aegis,
         stage: "development",
+        documentation: { ...content.aegis.documentation, approval: "received" },
+        technicalEvidence: { approval: "missing" },
       },
     })
 

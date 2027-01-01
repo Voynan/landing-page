@@ -18,10 +18,6 @@ type AegisOpenSourceLabels = RealCodeSampleLabels &
   TechnicalLinksLabels & {
     sectionLabel: string
     evidencePending: string
-    releaseLabel: string
-    licenseLabel: string
-    environmentsLabel: string
-    sourceLabel: string
   }
 
 type AegisOpenSourceChapterProps = {
@@ -137,27 +133,7 @@ export function AegisOpenSourceChapter({
             ) : null}
 
             {!isDevelopment && technicalEvidence.approval === "approved" ? (
-              <div className="aegis-chapter__approved-evidence">
-                <dl className="aegis-chapter__metadata">
-                  <div>
-                    <dt>{labels.releaseLabel}</dt>
-                    <dd>{technicalEvidence.releaseStatus}</dd>
-                  </div>
-                  <div>
-                    <dt>{labels.licenseLabel}</dt>
-                    <dd>{technicalEvidence.license}</dd>
-                  </div>
-                  <div>
-                    <dt>{labels.environmentsLabel}</dt>
-                    <dd>{technicalEvidence.environments.join(", ")}</dd>
-                  </div>
-                  <div>
-                    <dt>{labels.sourceLabel}</dt>
-                    <dd>{technicalEvidence.source}</dd>
-                  </div>
-                </dl>
-                <RealCodeSample code={technicalEvidence.code} labels={labels} />
-              </div>
+              <RealCodeSample code={technicalEvidence.code} labels={labels} />
             ) : !isDevelopment ? (
               <div className="aegis-chapter__pending">
                 <div className="aegis-chapter__calibration" aria-hidden="true">
