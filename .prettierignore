@@ -1,4 +1,5 @@
 .claude/skills/
+.claude/agents/impeccable-*.md
 .impeccable/
 docs/
 node_modules/
