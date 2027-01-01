@@ -1,7 +1,4 @@
 import aegisLogo from "@/assets/aegis/aegis-logo.svg"
-import bullledgerEvidenceDesktop from "@/assets/bull-ledger/bullledger-evidence-desktop.avif"
-import bullledgerEvidenceMobile from "@/assets/bull-ledger/bullledger-evidence-mobile.avif"
-import bullledgerEvidencePoster from "@/assets/bull-ledger/bullledger-evidence-poster.jpg"
 import cryptovaultEvidenceDesktop from "@/assets/crypto-vault/cryptovault-evidence-desktop.avif"
 import cryptovaultEvidenceMobile from "@/assets/crypto-vault/cryptovault-evidence-mobile.avif"
 import cryptovaultEvidencePoster from "@/assets/crypto-vault/cryptovault-evidence-poster.jpg"
@@ -10,6 +7,7 @@ import founderPortrait from "@/assets/studio_portrait.png"
 
 import { aegisDocumentation, aegisEvidence, aegisRepository } from "../aegis.js"
 import type { LandingContentDraft } from "../contracts.js"
+import { bullledgerGallery } from "./bullledger.js"
 
 export const englishLandingContent = {
   locale: "en",
@@ -74,19 +72,7 @@ export const englishLandingContent = {
             "External legal review of 2026-08-30, confirmed by the maintainer as covering this claim",
           approval: "approved",
         },
-        media: {
-          desktopSrc: bullledgerEvidenceDesktop,
-          mobileSrc: bullledgerEvidenceMobile,
-          posterSrc: bullledgerEvidencePoster,
-          width: 1280,
-          height: 960,
-          mobileWidth: 1040,
-          mobileHeight: 1419,
-          alt: "BullLedger's Overview page: the product sidebar beside a portfolio summary with total value, nominal return and free cash, above a month-by-month line chart of demonstration data.",
-          source:
-            "src/assets/bull-ledger/bullledger-evidence-desktop.avif, -mobile.avif and -poster.jpg — captured from http://localhost:5173/app, a development build of https://bull-ledger.voynan.com, on 2026-09-07 with seeded demonstration data; the signed-in account address and the development-build label were hidden before capture, nothing was added or altered; Voynan-owned product, capture approved by Kaio Vinícios",
-          approval: "approved",
-        },
+        media: bullledgerGallery,
         copyApproval: "approved",
       },
       {

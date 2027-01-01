@@ -347,6 +347,30 @@ describe("SaaSStoryStage", () => {
     )
     expect(screen.getAllByRole("article")).toHaveLength(1)
   })
+
+  it("keeps the selected screenshot when switching between full and compact layouts", async () => {
+    installMotionProfile("mobile")
+    const user = userEvent.setup()
+    const content = getLandingContent("en").products
+    const stage = (mode: "static" | "auto") => (
+      <SaaSStoryStage content={content} labels={labels} motionMode={mode} />
+    )
+    const view = render(stage("static"))
+    await user.click(screen.getByRole("button", { name: "Next screenshot" }))
+    view.rerender(stage("auto"))
+
+    expect(await screen.findByTestId("mobile-product-explorer")).toBeVisible()
+    expect(screen.getByRole("img", { name: /sales history/i })).toBeVisible()
+    await user.click(screen.getByRole("button", { name: "Next screenshot" }))
+    await user.click(screen.getByRole("button", { name: "Enlarge screenshot" }))
+    view.rerender(stage("static"))
+
+    const dialog = within(screen.getByRole("dialog"))
+    expect(dialog.getByRole("img", { name: /targets for/i })).toBeVisible()
+    await user.keyboard("{Escape}")
+    expect(screen.getByRole("img", { name: /targets for/i })).toBeVisible()
+  })
+
   it("recalculates scroll positions once the compact explorer replaces the full observatory", async () => {
     installMotionProfile("mobile")
     const refresh = vi.spyOn(ScrollTrigger, "refresh")
