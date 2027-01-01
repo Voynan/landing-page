@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
+import {
+  GallerySelectionContext,
+  type GallerySelection,
+} from "@/components/landing/products/gallerySelection"
 import { MobileProductExplorer } from "@/components/landing/products/MobileProductExplorer"
 import { ProductPanel } from "@/components/landing/products/ProductPanel"
 import { ProductProgressIndex } from "@/components/landing/products/ProductProgressIndex"
@@ -65,6 +69,18 @@ export function SaaSStoryStage({
   const sectionRef = useRef<HTMLElement>(null)
   const [motionProfile, setMotionProfile] = useState<MotionProfile>("static")
   const [mobileProductId, setMobileProductId] = useState<ProductId | null>(null)
+  // Both presentations mount their own panels. Keep the selected screenshot
+  // here so rotating a device preserves the screen the visitor is reading.
+  const [selections, setSelections] = useState<
+    Partial<Record<ProductId, GallerySelection>>
+  >({})
+  const selectScreenshot = (
+    product: ProductId,
+    selection: GallerySelection,
+  ) => {
+    setSelections((previous) => ({ ...previous, [product]: selection }))
+    setMobileProductId(product)
+  }
   const mobileViewport = useMobileViewport()
   const orderedProductIds = useMemo(
     () => content.items.map((product) => product.id),
@@ -171,55 +187,58 @@ export function SaaSStoryStage({
         <p>{content.summary}</p>
       </header>
 
-      {mobilePresentation ? (
-        <MobileProductExplorer
-          activeProductId={mobileProductId}
-          labels={labels}
-          onProductSelect={selectMobileProduct}
-          products={content.items}
-          reducedMotion={motionProfile === "reduced"}
-          trackEvent={trackEvent}
-        />
-      ) : (
-        <div className="product-observatory">
-          <div className="product-observatory__stage">
-            <ProductProgressIndex
-              activeProductId={activeProductId}
-              developmentStatus={labels.developmentStatus}
-              label={labels.progressLabel}
-              onSelect={selectProduct}
-              productionStatus={labels.productionStatus}
-              products={content.items}
-            />
+      <GallerySelectionContext.Provider
+        value={{ selections, select: selectScreenshot }}
+      >
+        {mobilePresentation ? (
+          <MobileProductExplorer
+            activeProductId={mobileProductId}
+            labels={labels}
+            onProductSelect={selectMobileProduct}
+            products={content.items}
+            reducedMotion={motionProfile === "reduced"}
+            trackEvent={trackEvent}
+          />
+        ) : (
+          <div className="product-observatory">
+            <div className="product-observatory__stage">
+              <ProductProgressIndex
+                activeProductId={activeProductId}
+                developmentStatus={labels.developmentStatus}
+                label={labels.progressLabel}
+                onSelect={selectProduct}
+                productionStatus={labels.productionStatus}
+                products={content.items}
+              />
 
-            <div className="product-observatory__panels">
+              <div className="product-observatory__panels">
+                {content.items.map((product) => (
+                  <ProductPanel
+                    key={product.id}
+                    active={product.id === activeProductId}
+                    enhanced={enhanced}
+                    labels={labels}
+                    product={product}
+                    trackEvent={trackEvent}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="product-observatory__segments" aria-hidden="true">
               {content.items.map((product) => (
-                <ProductPanel
+                <div
                   key={product.id}
-                  active={product.id === activeProductId}
-                  enhanced={enhanced}
-                  labels={labels}
-                  product={product}
-                  trackEvent={trackEvent}
+                  id={`product-${product.id}-segment`}
+                  ref={segmentRef(product.id)}
+                  className="product-observatory__segment"
+                  data-product={product.id}
                 />
               ))}
             </div>
           </div>
-
-          <div className="product-observatory__segments" aria-hidden="true">
-            {content.items.map((product) => (
-              <div
-                key={product.id}
-                id={`product-${product.id}-segment`}
-                ref={segmentRef(product.id)}
-                className="product-observatory__segment"
-                data-product={product.id}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
+        )}
+      </GallerySelectionContext.Provider>
       <div className="product-observatory__release">
         <div className="product-observatory__release-rule" aria-hidden="true" />
         <p>{content.closing}</p>

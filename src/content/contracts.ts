@@ -185,9 +185,34 @@ const approvedMediaSchema = z
     path: ["mobileHeight"],
   })
 
-const mediaDraftSchema = z.discriminatedUnion("approval", [
+const approvedGallerySchema = z.object({
+  approval: z.literal("approved"),
+  source: nonEmptyString,
+  controls: z.object({
+    previous: nonEmptyString,
+    next: nonEmptyString,
+    enlarge: nonEmptyString,
+    close: nonEmptyString,
+    unavailable: nonEmptyString,
+  }),
+  slides: z
+    .array(
+      z.object({
+        name: nonEmptyString,
+        desktopSrc: nonEmptyString,
+        mobileSrc: nonEmptyString,
+        alt: nonEmptyString,
+      }),
+    )
+    .min(2),
+})
+
+export type GalleryMedia = z.infer<typeof approvedGallerySchema>
+
+const mediaDraftSchema = z.union([
   pendingMediaSchema,
   approvedMediaSchema,
+  approvedGallerySchema,
 ])
 
 const pendingBrandLogoSchema = z.object({

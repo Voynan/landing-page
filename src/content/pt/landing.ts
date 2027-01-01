@@ -1,7 +1,4 @@
 import aegisLogo from "@/assets/aegis/aegis-logo.svg"
-import bullledgerEvidenceDesktop from "@/assets/bull-ledger/bullledger-evidence-desktop.avif"
-import bullledgerEvidenceMobile from "@/assets/bull-ledger/bullledger-evidence-mobile.avif"
-import bullledgerEvidencePoster from "@/assets/bull-ledger/bullledger-evidence-poster.jpg"
 import cryptovaultEvidenceDesktop from "@/assets/crypto-vault/cryptovault-evidence-desktop.avif"
 import cryptovaultEvidenceMobile from "@/assets/crypto-vault/cryptovault-evidence-mobile.avif"
 import cryptovaultEvidencePoster from "@/assets/crypto-vault/cryptovault-evidence-poster.jpg"
@@ -10,6 +7,7 @@ import founderPortrait from "@/assets/studio_portrait.png"
 
 import { aegisDocumentation, aegisEvidence, aegisRepository } from "../aegis.js"
 import type { LandingContentDraft } from "../contracts.js"
+import { bullledgerGallery } from "./bullledger.js"
 
 export const portugueseLandingContent = {
   locale: "pt",
@@ -75,19 +73,7 @@ export const portugueseLandingContent = {
             "Revisão jurídica externa de 2026-08-30, confirmada pelo mantenedor como abrangendo esta alegação",
           approval: "approved",
         },
-        media: {
-          desktopSrc: bullledgerEvidenceDesktop,
-          mobileSrc: bullledgerEvidenceMobile,
-          posterSrc: bullledgerEvidencePoster,
-          width: 1280,
-          height: 960,
-          mobileWidth: 1040,
-          mobileHeight: 1419,
-          alt: "Página Overview do BullLedger: a barra lateral do produto ao lado de um resumo da carteira com valor total, retorno nominal e caixa livre, acima de um gráfico de linha mês a mês com dados de demonstração.",
-          source:
-            "src/assets/bull-ledger/bullledger-evidence-desktop.avif, -mobile.avif and -poster.jpg — captured from http://localhost:5173/app, a development build of https://bull-ledger.voynan.com, on 2026-09-07 with seeded demonstration data; the signed-in account address and the development-build label were hidden before capture, nothing was added or altered; Voynan-owned product, capture approved by Kaio Vinícios",
-          approval: "approved",
-        },
+        media: bullledgerGallery,
         copyApproval: "approved",
       },
       {

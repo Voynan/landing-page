@@ -7,6 +7,7 @@ import {
 } from "@/content/contracts"
 import { getLandingContent } from "@/content"
 import { createI18n } from "@/i18n"
+import portugueseCommon from "@/i18n/locales/pt/common.json"
 
 describe("landing content contracts", () => {
   // products.items is a fixed three-element tuple, so fixtures rebuild it
@@ -126,15 +127,33 @@ describe("landing content contracts", () => {
       "Product home page",
     )
     expect(createI18n("pt").t("products.mediaCaption.bullledger")).toBe(
-      "Dashboard inicial de exemplo",
+      portugueseCommon.products.mediaCaption.bullledger,
     )
     expect(createI18n("en").t("products.mediaCaption.bullledger")).toBe(
-      "Sample starting dashboard",
+      "BullLedger screenshots",
     )
     expect(JSON.stringify(getLandingContent("pt"))).not.toContain(
       "Página inicial do produto",
     )
   })
+
+  it.each(["en", "pt"] as const)(
+    "validates all three localized BullLedger screenshot pairs in %s",
+    (locale) => {
+      const content = landingContentDraftSchema.parse(getLandingContent(locale))
+      const media = content.products.items[0].media
+      expect(media).toHaveProperty("slides")
+      if (!("slides" in media)) throw new Error("Missing screenshot gallery")
+
+      expect(media.slides).toHaveLength(3)
+      for (const size of ["desktop", "mobile"] as const) {
+        const sources = media.slides.map((slide) => slide[`${size}Src`])
+        expect(new Set(sources).size).toBe(3)
+        for (const src of sources)
+          expect(src).toContain(`/viewport/${locale}-${size}/`)
+      }
+    },
+  )
 
   it("reports all production-product blockers instead of stopping at the first", () => {
     // The published content is fully approved, so the aggregation behaviour is

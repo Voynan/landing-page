@@ -1,3 +1,4 @@
+import { ProductGallery } from "@/components/landing/products/ProductGallery"
 import { ProductMedia } from "@/components/media/ProductMedia"
 import type { LandingContentDraft } from "@/content"
 
@@ -33,6 +34,16 @@ export function ProductEvidence({
   eager = false,
 }: ProductEvidenceProps) {
   if (product.media.approval === "approved") {
+    if ("slides" in product.media) {
+      return (
+        <ProductGallery
+          productId={product.id}
+          media={product.media}
+          caption={caption ?? product.name}
+        />
+      )
+    }
+
     const { mobileWidth, mobileHeight } = product.media
     const mobileAspect =
       mobileWidth && mobileHeight
