@@ -1,15 +1,11 @@
-import { Check, Copy } from "lucide-react"
-import { useEffect, useRef, useState, type RefObject } from "react"
+import { useEffect, useRef, type RefObject } from "react"
 
-import { Button } from "@/components/ui/button"
+import { CopyButton } from "@/components/ui/CopyButton"
 import { LiveRegion } from "@/components/ui/LiveRegion"
+import { useCopyText } from "@/hooks/useCopyText"
 import { cn } from "@/lib/utils"
 import { track, type AnalyticsTrack } from "@/lib/analytics"
-import {
-  copyText,
-  type ClipboardWriter,
-  type CopyTextResult,
-} from "@/utils/clipboard"
+import type { ClipboardWriter, CopyTextResult } from "@/utils/clipboard"
 
 type CopyEmailLabels = {
   copyEmail: string
@@ -37,15 +33,8 @@ export function CopyEmailAction({
   labels,
   trackEvent = track,
 }: CopyEmailActionProps) {
-  const [result, setResult] = useState<CopyTextResult | "idle">(initialResult)
+  const { result, copy } = useCopyText(email, clipboard, initialResult)
   const manualInputRef = useRef<HTMLInputElement>(null)
-
-  useEffect(() => {
-    if (result !== "copied") return
-
-    const timeout = window.setTimeout(() => setResult("idle"), 2_000)
-    return () => window.clearTimeout(timeout)
-  }, [result])
 
   useEffect(() => {
     if (result !== "manual") return
@@ -55,13 +44,7 @@ export function CopyEmailAction({
   }, [result])
 
   const handleCopy = async () => {
-    const nextResult = await copyText(
-      email,
-      clipboard === null
-        ? null
-        : (clipboard ?? globalThis.navigator?.clipboard),
-    )
-    setResult(nextResult)
+    const nextResult = await copy()
     if (nextResult === "copied") trackEvent({ name: "email_copy" })
   }
 
@@ -71,26 +54,15 @@ export function CopyEmailAction({
       data-emphasized={emphasized || undefined}
     >
       <a href={`mailto:${email}`}>{email}</a>
-      <Button
+      <CopyButton
         ref={buttonRef}
         className="copy-email-action__button"
-        data-state={result}
-        type="button"
         variant={emphasized ? "default" : "outline"}
+        copied={result === "copied"}
+        label={labels.copyEmail}
+        copiedLabel={labels.emailCopied}
         onClick={() => void handleCopy()}
-      >
-        <span
-          className="copy-email-action__icon"
-          key={result === "copied" ? "copied" : "idle"}
-        >
-          {result === "copied" ? (
-            <Check aria-hidden="true" />
-          ) : (
-            <Copy aria-hidden="true" />
-          )}
-        </span>
-        {result === "copied" ? labels.emailCopied : labels.copyEmail}
-      </Button>
+      />
 
       {result === "manual" ? (
         <input

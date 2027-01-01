@@ -43,10 +43,6 @@ export function LocaleLandingPage() {
           copyCode: t("aegis.copyCode"),
           copied: t("aegis.copied"),
           copyFailed: t("aegis.copyFailed"),
-          releaseLabel: t("aegis.releaseLabel"),
-          licenseLabel: t("aegis.licenseLabel"),
-          environmentsLabel: t("aegis.environmentsLabel"),
-          sourceLabel: t("aegis.sourceLabel"),
         },
         founder: {
           sectionLabel: t("founder.sectionLabel"),

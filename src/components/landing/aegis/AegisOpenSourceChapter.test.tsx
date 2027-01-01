@@ -3,7 +3,14 @@
 import "@testing-library/jest-dom/vitest"
 
 import userEvent from "@testing-library/user-event"
-import { cleanup, render, screen, waitFor } from "@testing-library/react"
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react"
 import { afterEach, expect, it, vi } from "vitest"
 
 import { AegisOpenSourceChapter } from "@/components/landing/aegis/AegisOpenSourceChapter"
@@ -19,16 +26,47 @@ const labels = {
   copyCode: "Copy code",
   copied: "Code copied",
   copyFailed: "Copy unavailable; select the code manually",
-  releaseLabel: "Release status",
-  licenseLabel: "License",
-  environmentsLabel: "Environments",
-  sourceLabel: "Source",
 } as const
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+})
+
+it.each(["en", "pt"] as const)(
+  "shows the published Aegis package and versioned documentation in %s",
+  (locale) => {
+    const content = getLandingContent(locale).aegis
+    render(<AegisOpenSourceChapter content={content} labels={labels} />)
+
+    expect(screen.getByText(/Open source .*PyPI/)).toBeVisible()
+    expect(screen.queryAllByRole("term")).toHaveLength(0)
+    expect(
+      screen.queryByText(/v1\.0\.0|MIT|Python 3\.12|Voynan\/aegis/),
+    ).not.toBeInTheDocument()
+    expect(screen.getByText("pip install aegis-voynan")).toBeVisible()
+    expect(screen.getByRole("button", { name: labels.copyCode })).toBeVisible()
+    expect(
+      screen.getByRole("link", { name: content.documentation.label }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/Voynan/aegis/blob/v1.0.0/docs/README.md",
+    )
+  },
+)
+
+it("explains how rotating the master key affects stored files", () => {
+  render(
+    <AegisOpenSourceChapter
+      content={getLandingContent("en").aegis}
+      labels={labels}
+    />,
+  )
+  expect(
+    screen.getByText(/rotate the master key without re-encrypting/i),
+  ).toBeVisible()
 })
 
 it("renders only approved development-stage facts and the GitHub destination", () => {
@@ -36,7 +74,11 @@ it("renders only approved development-stage facts and the GitHub destination", (
 
   render(
     <AegisOpenSourceChapter
-      content={{ ...base, stage: "development" }}
+      content={{
+        ...base,
+        stage: "development",
+        kicker: "Open source / Coming soon",
+      }}
       labels={labels}
     />,
   )
@@ -47,11 +89,7 @@ it("renders only approved development-stage facts and the GitHub destination", (
       name: "File encryption, without the friction.",
     }),
   ).toBeInTheDocument()
-  expect(
-    screen.getByText(
-      "A library for encrypting and authenticating files of any format or size with AES-GCM, designed for straightforward implementation.",
-    ),
-  ).toBeInTheDocument()
+  expect(screen.getByText(base.support)).toBeInTheDocument()
   expect(screen.getByRole("img", { name: /Aegis logo/i })).toBeInTheDocument()
   expect(screen.getByText("AEGIS")).toBeVisible()
   expect(document.querySelector("code")).not.toBeInTheDocument()
@@ -139,8 +177,7 @@ it("renders approved technical evidence and destinations", () => {
   expect(
     screen.getByRole("group", { name: labels.sectionLabel }),
   ).toBeInTheDocument()
-  expect(screen.getByText(labels.releaseLabel)).toBeInTheDocument()
-  expect(screen.getByText("Private beta")).toBeInTheDocument()
+  expect(screen.queryByText("Private beta")).not.toBeInTheDocument()
   expect(screen.getByRole("link", { name: "View on GitHub" })).toHaveAttribute(
     "href",
     "https://github.com/voynan/aegis",
@@ -182,8 +219,9 @@ it("reports each approved Aegis destination", async () => {
   ])
 })
 
-it("copies an exact real sample and announces success", async () => {
-  const user = userEvent.setup()
+it("confirms the exact copy on the button for two seconds and announces it", async () => {
+  vi.useFakeTimers()
+  userEvent.setup()
   const writeText = vi
     .spyOn(navigator.clipboard, "writeText")
     .mockResolvedValue(undefined)
@@ -195,10 +233,19 @@ it("copies an exact real sample and announces success", async () => {
     />,
   )
 
-  await user.click(screen.getByRole("button", { name: labels.copyCode }))
+  const button = screen.getByRole("button", { name: labels.copyCode })
+  button.focus()
+  await act(async () => {
+    fireEvent.click(button)
+  })
 
   expect(writeText).toHaveBeenCalledWith('await aegis.encrypt("report.pdf")')
+  expect(screen.getByRole("button", { name: labels.copied })).toHaveFocus()
   expect(screen.getByRole("status")).toHaveTextContent(labels.copied)
+
+  act(() => vi.advanceTimersByTime(2_000))
+  expect(screen.getByRole("button", { name: labels.copyCode })).toHaveFocus()
+  expect(screen.getByRole("status")).toBeEmptyDOMElement()
 })
 
 it("keeps code selectable and announces clipboard failure", async () => {

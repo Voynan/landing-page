@@ -257,7 +257,7 @@ const portugueseTerms: LegalDocument = {
   summary:
     "Estes termos organizam o uso do site institucional da Voynan e esclarecem o alcance das informações, produtos e serviços apresentados.",
   updatedLabel: "Última atualização",
-  updatedDate: "30 de agosto de 2026",
+  updatedDate: "1 de janeiro de 2027",
   backLabel: "Voltar para a Voynan",
   contentsLabel: "Nesta página",
   languageLabel: "Idioma",
@@ -315,7 +315,7 @@ const portugueseTerms: LegalDocument = {
       id: "aegis",
       title: "6. Aegis e código aberto",
       paragraphs: [
-        "O Aegis é apresentado como um projeto em desenvolvimento. O uso, a cópia e a distribuição de código publicado em repositórios da Voynan são regidos pela licença indicada no respectivo repositório. Em caso de conflito, a licença do repositório prevalece para aquele código.",
+        "O uso, a cópia e a distribuição de código publicado em repositórios da Voynan são regidos pela licença indicada no respectivo repositório. Em caso de conflito, a licença do repositório prevalece para aquele código.",
       ],
     },
     {
@@ -356,7 +356,7 @@ const englishTerms: LegalDocument = {
   summary:
     "These terms govern the use of Voynan’s institutional website and clarify the scope of the information, products, and services presented.",
   updatedLabel: "Last updated",
-  updatedDate: "August 30, 2026",
+  updatedDate: "January 1, 2027",
   backLabel: "Back to Voynan",
   contentsLabel: "On this page",
   languageLabel: "Language",
@@ -413,7 +413,7 @@ const englishTerms: LegalDocument = {
       id: "aegis",
       title: "6. Aegis and open source",
       paragraphs: [
-        "Aegis is presented as a project in development. Use, copying, and distribution of code published in Voynan repositories are governed by the license identified in the relevant repository. If these terms and that license conflict, the repository license controls that code.",
+        "Use, copying, and distribution of code published in Voynan repositories are governed by the license identified in the relevant repository. If these terms and that license conflict, the repository license controls that code.",
       ],
     },
     {

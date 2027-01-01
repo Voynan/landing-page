@@ -89,8 +89,11 @@ it("renders every footer group without inventing pending destinations", () => {
     within(footer).getByRole("link", { name: "View on GitHub" }),
   ).toHaveAttribute("href", "https://github.com/Voynan/aegis")
   expect(
-    within(footer).queryByRole("link", { name: "Read the docs" }),
-  ).not.toBeInTheDocument()
+    within(footer).getByRole("link", { name: "Read the docs" }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/Voynan/aegis/blob/v1.0.0/docs/README.md",
+  )
   expect(within(footer).getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
     "https://github.com/Voynan",

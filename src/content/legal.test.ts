@@ -19,6 +19,19 @@ function privacyText(locale: "pt" | "en") {
     .join("\n")
 }
 
+describe("terms of use", () => {
+  it.each(["pt", "en"] as const)(
+    "keeps the Aegis license terms independent of release status in %s",
+    (locale) => {
+      const terms = getLegalDocument(locale, "terms")
+      const aegis = terms.sections.find((section) => section.id === "aegis")
+      expect(aegis?.paragraphs[0]).toMatch(/licen/i)
+      expect(aegis?.paragraphs[0]).not.toContain("Aegis")
+      expect(terms.updatedDate).toMatch(/2027$/)
+    },
+  )
+})
+
 describe("privacy policy", () => {
   it.each(["pt", "en"] as const)(
     "names Clarity, its cookies, and the footer control in the %s edition",

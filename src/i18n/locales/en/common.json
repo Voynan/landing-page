@@ -38,13 +38,9 @@
     "evidencePending": "Code and technical details are awaiting approval.",
     "linkPending": "Destination awaiting approval",
     "linksLabel": "Aegis technical links",
-    "copyCode": "Copy code",
-    "copied": "Code copied",
-    "copyFailed": "Copy unavailable; select the code manually.",
-    "releaseLabel": "Release status",
-    "licenseLabel": "License",
-    "environmentsLabel": "Environments",
-    "sourceLabel": "Source"
+    "copyCode": "Copy command",
+    "copied": "Command copied",
+    "copyFailed": "Could not copy. Select the command and copy it manually."
   },
   "founder": {
     "sectionLabel": "Founder",

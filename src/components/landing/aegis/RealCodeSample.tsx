@@ -1,6 +1,6 @@
-import { useState } from "react"
-
+import { CopyButton } from "@/components/ui/CopyButton"
 import { LiveRegion } from "@/components/ui/LiveRegion"
+import { useCopyText } from "@/hooks/useCopyText"
 
 type RealCodeSampleLabels = {
   copyCode: string
@@ -13,41 +13,31 @@ type RealCodeSampleProps = {
   labels: RealCodeSampleLabels
 }
 
-type CopyStatus = "idle" | "copied" | "failed"
-
 export function RealCodeSample({ code, labels }: RealCodeSampleProps) {
-  const [status, setStatus] = useState<CopyStatus>("idle")
-
-  async function copyCode() {
-    try {
-      await navigator.clipboard.writeText(code)
-      setStatus("copied")
-    } catch {
-      setStatus("failed")
-    }
-  }
-
-  const liveMessage =
-    status === "copied"
-      ? labels.copied
-      : status === "failed"
-        ? labels.copyFailed
-        : ""
+  const { result, copy } = useCopyText(code)
+  const copied = result === "copied"
+  const manual = result === "manual"
 
   return (
     <div className="real-code-sample">
       <div className="real-code-sample__toolbar">
         <span aria-hidden="true">Aegis</span>
-        <button type="button" onClick={copyCode}>
-          {labels.copyCode}
-        </button>
+        <CopyButton
+          className="data-[state=copied]:text-[var(--color-copper-light)]"
+          variant="ghost"
+          size="sm"
+          copied={copied}
+          label={labels.copyCode}
+          copiedLabel={labels.copied}
+          onClick={() => void copy()}
+        />
       </div>
       <pre tabIndex={0}>
         <code>{code}</code>
       </pre>
       <LiveRegion
-        className="real-code-sample__feedback"
-        message={liveMessage}
+        className={manual ? "real-code-sample__feedback" : "sr-only"}
+        message={manual ? labels.copyFailed : copied ? labels.copied : ""}
       />
     </div>
   )

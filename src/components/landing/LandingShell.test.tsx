@@ -61,10 +61,6 @@ const supportingChapterLabels = {
     copyCode: "Copy code",
     copied: "Code copied",
     copyFailed: "Copy unavailable; select the code manually",
-    releaseLabel: "Release status",
-    licenseLabel: "License",
-    environmentsLabel: "Environments",
-    sourceLabel: "Source",
   },
   founder: {
     sectionLabel: "Founder",

@@ -33,7 +33,7 @@ Success is measured in this order:
 1. Visitors reach CryptoVault and BullLedger as the two SaaS products in production and can also discover development-stage Constrully without mistaking it for a released product.
 2. Qualified prospects start a conversation about custom software.
 3. Visitors understand Voynan as a product studio capable of handling focused and complex work.
-4. Developers can discover the development-stage Aegis through its approved GitHub destination.
+4. Developers can install Aegis from PyPI and explore its source and documentation on GitHub.
 
 ## Positioning
 
@@ -57,13 +57,13 @@ Documented direction:
 - Motion, media playback, analytics, and contact submission are independent progressive enhancements with meaningful failure states.
 - The contact form collects name, e-mail, and message, validates for usability, never retries submissions automatically, preserves values on failure, and offers manual e-mail copying.
 - Analytics emits only the allowlisted conversion events, and its session recordings mask the contact form and product media, so it never receives form values, copied content, or sensitive financial information visible in product media. Analytics loads only after the visitor accepts analytics cookies.
-- Aegis launches in the `development` stage with only its approved logo, “Coming soon” status, title, description, and GitHub destination. Documentation, release metadata, environments, and real code become required only before changing the stage to `released`.
+- Aegis is `released`. Both locales explain streaming and master key rotation, show the logo and a copyable installation command, and link to GitHub and versioned documentation. Version, compatibility, license, and repository details are validated internally.
 - Authentication, protected routes, OAuth, financial logic, CMS, smooth scrolling, Three.js, WebGL, and a second animation library are outside v1.
 - Evidence, claims, external destinations, legal content, and media that carry a factual or legal risk must be approved by the maintainer before a public build.
 
 Open decisions and missing product facts:
 
-- Final product and future released-stage Aegis destinations; legal pages are now internal routes at `/privacy` and `/terms`, served in both languages.
+- Final product destinations; legal pages are now internal routes at `/privacy` and `/terms`, served in both languages.
 - Approved metrics, testimonials, permissions, product media, claims, and translations.
 - Contact endpoint, message owner, retention policy, antispam provider, and public configuration.
 - Production domain/canonical origin, deployment owner, hosting policy, and rollback target.
