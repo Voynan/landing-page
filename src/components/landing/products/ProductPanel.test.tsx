@@ -104,6 +104,25 @@ it("keeps the destination with the product introduction", () => {
   ).not.toBeNull()
 })
 
+it.each(getLandingContent("en").products.items)(
+  "keeps the $name link in the same tab with a decorative arrow",
+  (product) => {
+    render(
+      <ProductPanel
+        active
+        enhanced={false}
+        labels={labels}
+        product={product}
+        trackEvent={vi.fn()}
+      />,
+    )
+
+    const link = screen.getByRole("link", { name: product.destination.label })
+    expect(link).not.toHaveAttribute("target")
+    expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true")
+  },
+)
+
 it("makes an inactive enhanced panel unfocusable and preserves click analytics", () => {
   const product = getLandingContent("pt").products.items.find(
     (item) => item.id === "cryptovault",
