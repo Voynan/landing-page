@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react"
 import { useId } from "react"
 
 import type { LandingContentDraft } from "@/content"
@@ -32,12 +33,14 @@ function TechnicalLinkItem({
   if (link.approval === "approved") {
     return (
       <a
+        className="destination-link"
         href={link.href}
         target="_blank"
         rel="noreferrer"
         onClick={() => trackEvent(event)}
       >
         {link.label}
+        <ArrowUpRight size={16} aria-hidden="true" />
       </a>
     )
   }

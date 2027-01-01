@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react"
+
 import { ProductEvidence } from "@/components/landing/products/ProductEvidence"
 import type { LandingContentDraft, ProductId } from "@/content"
 import type { AnalyticsTrack } from "@/lib/analytics"
@@ -62,13 +64,14 @@ export function ProductPanel({
 
         {product.destination.approval === "approved" ? (
           <a
-            className="product-panel__destination"
+            className="product-panel__destination destination-link"
             href={product.destination.href}
             onClick={() =>
               trackEvent({ name: "product_click", productId: product.id })
             }
           >
             {product.destination.label}
+            <ArrowRight size={16} aria-hidden="true" />
           </a>
         ) : (
           <span

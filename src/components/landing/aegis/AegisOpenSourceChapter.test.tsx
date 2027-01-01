@@ -184,6 +184,17 @@ it("renders approved technical evidence and destinations", () => {
   )
 })
 
+it("marks new-tab links with decorative arrows while keeping their accessible labels", () => {
+  const content = getLandingContent("en").aegis
+  render(<AegisOpenSourceChapter content={content} labels={labels} />)
+
+  for (const destination of [content.github, content.documentation]) {
+    const link = screen.getByRole("link", { name: destination.label })
+    expect(link).toHaveAttribute("target", "_blank")
+    expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true")
+  }
+})
+
 it("reports each approved Aegis destination", async () => {
   const user = userEvent.setup()
   const events: AllowedEvent[] = []
